@@ -3,7 +3,7 @@
 A `nanoagent.plugin/v0001` plugin, one of the five webmem tasks for evaluating an already-tried
 memory in a web agent's harness (COMP 580, Rice University; Chia-Chun Chang and Che An Lin).
 
-A simulated store's catalog, built from a seed, has five to seven listing pages, and one page's Next page link loops back to an earlier page that returns with a new url, ad, clock and session id. The rest of the catalog continues through a different link. The agent submits the SKU of the product the goal names; the verifier compares it with the site's answer.
+A simulated store's catalog, built from a seed, has three or four listing pages, and page 2's Next page link loops back to page 1, which returns with a new url, ad, clock and session id. The rest of the catalog continues through a different link. The agent submits the SKU of the product the goal names; the verifier compares it with the site's answer.
 
 ## The site
 
