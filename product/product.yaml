@@ -1,0 +1,12 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Find a product in a catalog whose pages loop back with new noise"
+summary: "A simulated store's catalog, built from a seed, has five to seven listing pages, and one page's Next page link loops back to an earlier page that returns with a new url, ad, clock and session id. The rest of the catalog continues through a different link. The agent submits the SKU of the product the goal names; the verifier compares it with the site's answer."
+highlights:
+  - "Every site is rebuilt exactly from its seed, so any run can be reproduced"
+  - "URLs and page noise change on every visit, as on a real site: only page content tells a revisit apart"
+  - "The verifier compares the submitted code with the reference's answer: no model judges the result"
+steps:
+  - "Give a seed"
+  - "The agent opens the site and acts on pages by their action labels"
+  - "It submits the code the goal asks for"
+  - "The verifier checks the code against the site's answer"

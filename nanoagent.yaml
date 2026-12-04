@@ -1,0 +1,38 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: webmem-noisy-catalog
+name: Noisy Catalog Loop
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  start:
+    description: Open the seed's website, returning the goal and the start page with its url, title, lines and actions
+  act:
+    description: Take one action, by its exact label, on the page at a url; returns ok and the page it led to, or error and the same page
+  site_map:
+    description: The whole site, its answer and how this seed varies; the reference, never shown to the agent
+
+# One entry per contract.Task; its input and output classes are contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  find-catalog-sku:
+    description: Find a named product in a catalog whose Next page link loops back, and report its SKU
+    runner: agent
+    tools: [start, act]
+    reference: site_map
+    instructions: |-
+      Call start with the seed. It gives the goal and the start page.
+      Each page has a url, a title, lines and actions. To act, call act with the seed, the url of a page and the exact label of one of its actions. act returns status ok and the page the action led to, or status error with a message and the same page.
+      You can act on any url a tool has returned for this seed, like a browser's back button. A page shows a different ad, clock and session id each time you arrive, and the same page reached another way has a different url.
+      When you find the code the goal asks for, submit answer: exactly that code, e.g. 7KQ2-M9XD.
