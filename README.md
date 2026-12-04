@@ -9,11 +9,12 @@ A simulated store's catalog, built from a seed, has five to seven listing pages,
 
 Noisy catalog loop: a paginated catalog whose "Next page" link loops back on itself.
 
-The catalog has 5 to 7 listing pages of 4 products each, every product with its own SKU. Pages 1
-to m follow each other by "Next page", but page m's "Next page" leads back to an earlier page,
-rendered with a new URL, ad, clock and session id. The rest of the catalog continues from page m
+The agent starts on page 1 of a catalog of 3 or 4 listing pages, 4 products each, every product
+with its own SKU. Page 1's "Next page" leads to page 2, but page 2's "Next page" leads back to page
+1, rendered with a new URL, ad, clock and session id. The rest of the catalog continues from page 2
 through a different link ("Older items"). Some pages also have a "Refresh results" link that
-reloads the same page with new noise. The product the goal names sits after the loop.
+reloads the same page with new noise. The product the goal names sits after the loop, 2 or 3
+actions from the start.
 
 All five webmem plugins share one simulated browser, `src/plugin/websim.py`:
 
@@ -29,6 +30,13 @@ All five webmem plugins share one simulated browser, `src/plugin/websim.py`:
   acted on again, like a browser's back button, and a failing action fails the same way every time.
 
 This task stresses a pagination loop and refresh links that return to a page under a new url and new noise.
+
+### Fits RUSH Lab's default step budget
+
+RUSH Lab runs a plugin task with NanoAgent's default limits (`max_steps: 6`, the last of which
+allows no tool call). Every seed of this task is solvable within them: its goal page is at most 3
+actions from the start page, so `start`, 3 actions and `submit` fit in 5 steps. The traps cost an
+agent steps it does not have, so an agent that repeats itself runs out of steps before it submits.
 
 ## Tools
 

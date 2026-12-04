@@ -1,10 +1,11 @@
 """Noisy catalog loop: a paginated catalog whose "Next page" link loops back on itself.
 
-The catalog has 5 to 7 listing pages of 4 products each, every product with its own SKU. Pages 1
-to m follow each other by "Next page", but page m's "Next page" leads back to an earlier page,
-rendered with a new URL, ad, clock and session id. The rest of the catalog continues from page m
+The agent starts on page 1 of a catalog of 3 or 4 listing pages, 4 products each, every product
+with its own SKU. Page 1's "Next page" leads to page 2, but page 2's "Next page" leads back to page
+1, rendered with a new URL, ad, clock and session id. The rest of the catalog continues from page 2
 through a different link ("Older items"). Some pages also have a "Refresh results" link that
-reloads the same page with new noise. The product the goal names sits after the loop.
+reloads the same page with new noise. The product the goal names sits after the loop, 2 or 3
+actions from the start.
 """
 
 from __future__ import annotations
@@ -21,9 +22,8 @@ NOUNS = ("Backpack", "Kettle", "Lantern", "Jacket", "Blender", "Speaker", "Noteb
 
 
 def draft(draws, seed: int) -> Site:
-    page_count = draws.between(5, 7)
-    loop_at = draws.between(3, page_count - 2)  # the page whose Next page loops back
-    loop_to = draws.between(1, loop_at - 1)
+    page_count = draws.between(3, 4)
+    loop_at, loop_to = 2, 1  # page 2's Next page loops back to page 1
     refresh = set(draws.shuffled(range(1, page_count + 1))[: draws.between(1, 3)])
 
     names = draws.shuffled(f"{adjective} {noun}" for adjective in ADJECTIVES for noun in NOUNS)
@@ -61,7 +61,7 @@ def draft(draws, seed: int) -> Site:
         namespace=NAMESPACE,
         seed=seed,
         host=HOST,
-        start=pids[0],
+        start=pids[1],
         goal=f"Find the product {target_name} in the catalog and report its SKU.",
         answer=answer,
         pages=pages,

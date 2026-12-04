@@ -34,6 +34,12 @@ def test_renderings_of_a_page_differ_but_stay_close(seed):
         assert max(websim.hamming(a, b) for a in prints for b in prints) <= websim.SAME_STATE_MAX
 
 
+@pytest.mark.parametrize("seed", range(200))
+def test_every_seed_fits_rush_labs_default_step_budget(seed):
+    """RUSH Lab gives a task 6 steps, the last without tools: start, 3 actions and submit must suffice."""
+    assert 1 <= websim.shortest_steps(build_site(seed)) <= 3
+
+
 def test_seeds_build_different_sites():
     assert len({build_site(seed).answer for seed in SEEDS}) == len(SEEDS)
 
